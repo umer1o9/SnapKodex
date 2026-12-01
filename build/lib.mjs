@@ -230,8 +230,6 @@ export function head({ title, description, path, ogImage = "/snapkodex logo full
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KY185RDQ32"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KY185RDQ32');</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -299,7 +297,7 @@ export function productFooter({ name, base, cols, tone }) {
   return productFooterHtml({ name, pictHtml: pict(cols.icon), blurb: cols.blurb, groups: cols.groups, tone });
 }
 
-export const SCRIPTS = `<script src="/js/theme.js" defer></script><script src="/js/nav.js" defer></script><script src="/js/lightbox.js" defer></script>`;
+export const SCRIPTS = `<script src="/js/theme.js" defer></script><script src="/js/nav.js" defer></script><script src="/js/lightbox.js" defer></script><script src="/js/consent.js" defer></script>`;
 
 export const page = (headHtml, body, bodyClass) => `${headHtml}
 <body class="${bodyClass}">

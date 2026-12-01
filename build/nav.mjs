@@ -221,12 +221,12 @@ export function richFooter() {
   return `<footer class="footer footer--rich"><div class="footer__cols">
 <div class="footer__brand">${logo}<p>AI-native software house for SaaS, enterprise software and agentic AI, plus proprietary products.</p><a class="footer__cta" href="${U.contact()}">Start a project ${arrow}</a></div>
 ${footCol("Services", "violet", [[U.services(), "All services"], ...svc])}${footCol("Products", "amber", prod)}${LIVE.insights ? footCol("Insights", "mint", ins) : ""}${footCol("Company", "coral", co)}</div>
-<div class="footer__bar"><span>&copy; ${new Date().getFullYear()} Snap Kodex. Mon&ndash;Fri 9:00&ndash;18:00.</span><span class="footer__legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span><span>snapkodex.com</span></div></footer>`;
+<div class="footer__bar"><span>&copy; ${new Date().getFullYear()} Snap Kodex. Mon&ndash;Fri 9:00&ndash;18:00.</span><span class="footer__legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></span><span>snapkodex.com</span></div></footer>`;
 }
 
 export function productFooterHtml({ name, pictHtml, blurb, groups, tone = "cyan" }) {
   return `<footer class="footer footer--rich footer--product"><div class="footer__cols">
 <div class="footer__brand"><div class="pbrand">${pictHtml}<span>${esc(name)}</span></div><p>${esc(blurb)}</p></div>
 ${groups.map((g) => footCol(g.title, tone, g.links)).join("")}</div>
-<div class="footer__bar"><span class="footer__attrib">An AI product engineered by <a href="https://snapkodex.com/">Snap Kodex</a>.</span><span>&copy; ${new Date().getFullYear()} Snap Kodex</span><span class="footer__legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span></div></footer>`;
+<div class="footer__bar"><span class="footer__attrib">An AI product engineered by <a href="https://snapkodex.com/">Snap Kodex</a>.</span><span>&copy; ${new Date().getFullYear()} Snap Kodex</span><span class="footer__legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#cookie-settings" data-cookie-settings>Cookie settings</a></span></div></footer>`;
 }

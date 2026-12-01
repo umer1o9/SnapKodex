@@ -126,7 +126,7 @@ function articleDocument(article) {
 <meta property="og:type" content="article"><meta property="og:site_name" content="Snap Kodex"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}">${imageMeta}
 <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
 <link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/blog.css"><link rel="stylesheet" href="/css/article.css"><link rel="stylesheet" href="/css/nav.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" rel="stylesheet"><script>try{if(localStorage.getItem('sk-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<script src="/js/theme.js" defer></script><script src="/js/nav.js" defer></script></head><body><div class="blog-ambient" aria-hidden="true"></div>
+<script src="/js/theme.js" defer></script><script src="/js/nav.js" defer></script><script src="/js/consent.js" defer></script></head><body><div class="blog-ambient" aria-hidden="true"></div>
 ${siteChrome.header}
 <main class="blog-article-page"><a class="blog-back" href="/blog">← All articles</a><div class="blog-content autoblog-article">${content}</div></main>
 ${siteChrome.footer}</body></html>`;

@@ -21,24 +21,24 @@ const privacy = {
 <table><thead><tr><th>Data</th><th>How it reaches us</th><th>Why</th></tr></thead><tbody>
 <tr><td>Name, email address, topic and message</td><td>You submit the contact form</td><td>To read and reply to your enquiry and to discuss a possible project (our legitimate interest, or steps taken at your request before a contract).</td></tr>
 <tr><td>Date and time of the message and the site hostname it was sent from</td><td>Added automatically when you submit the form</td><td>To keep the inbox in order and detect misuse.</td></tr>
-<tr><td>Usage data: pages viewed, approximate location, device, browser and referrer, and an IP address processed by Google</td><td>Google Analytics 4 (measurement ID G-KY185RDQ32), loaded on our pages</td><td>To understand how the site is used and improve it (our legitimate interest, or your consent where the law requires it).</td></tr>
+<tr><td>Usage data: pages viewed, approximate location, device, browser and referrer, and an IP address processed by Google</td><td>Google Analytics 4 (measurement ID G-KY185RDQ32), loaded only if you accept analytics cookies</td><td>To understand how the site is used and improve it, based on your consent.</td></tr>
 <tr><td>Technical request data such as IP address and user agent</td><td>Standard web server and hosting logs kept by Firebase Hosting and Cloud Functions</td><td>To deliver the site, keep it secure and diagnose faults.</td></tr>
-<tr><td>Your theme choice (light or dark)</td><td>Stored in your browser only</td><td>To remember your display preference. It is not sent to us.</td></tr>
+<tr><td>Your theme choice (light or dark) and your cookie choice</td><td>Stored in your browser only (local storage)</td><td>To remember your display preference and whether you accepted or rejected analytics. Neither is sent to us.</td></tr>
 </tbody></table>
 <p>We do not ask for payment details, do not run user accounts for visitors, and do not knowingly collect data from children. Please do not put sensitive personal data in the contact form.</p>
 
 <h2>3. Cookies and similar technologies</h2>
 <ul>
-<li><strong>Google Analytics</strong> sets first-party cookies (typically named <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>) to tell visits apart and measure usage.</li>
-<li><strong>Local storage:</strong> the key <code>sk-theme</code> remembers your light or dark theme choice in your browser.</li>
+<li><strong>Google Analytics</strong> runs only if you click Accept in the cookie banner. Until then, Google Analytics is not loaded and sets no cookies. Once accepted, it sets first-party cookies (typically named <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>) to tell visits apart and measure usage. We use Google Consent Mode, so analytics storage is denied by default, and advertising storage and personalisation stay denied.</li>
+<li><strong>Local storage:</strong> the key <code>sk-theme</code> remembers your light or dark theme choice, and the key <code>sk-consent</code> remembers your cookie choice and when you made it. We ask again after 12 months. These are not cookies and are not sent to us.</li>
 <li>We do not use advertising or social-media tracking pixels on the site.</li>
 </ul>
-<p>You can block or delete cookies in your browser settings, or use Google&rsquo;s opt-out add-on for Google Analytics. The site works without them.</p>
+<p>You can change your mind at any time with the &ldquo;Cookie settings&rdquo; link in the footer of every page. Rejecting turns analytics off again and removes the Google Analytics cookies on this site. You can also block or delete cookies in your browser settings. The site works without them.</p>
 
 <h2>4. Who processes your data</h2>
 <ul>
 <li><strong>Google (Firebase and Google Cloud):</strong> hosts the site (Firebase Hosting), runs our server functions (Cloud Functions) and stores contact messages in Cloud Firestore. The Firebase SDK is loaded from Google&rsquo;s content network (gstatic.com).</li>
-<li><strong>Google Analytics:</strong> receives usage data as described above.</li>
+<li><strong>Google Analytics:</strong> receives usage data as described above, only if you accept.</li>
 <li><strong>Google Fonts:</strong> fonts and icons are loaded from fonts.googleapis.com and fonts.gstatic.com, which means your IP address is sent to Google when a page loads.</li>
 <li><strong>Blog content service:</strong> blog articles are retrieved by our servers from a content service at autoblogging.snaprytr.com. Only the article address requested is passed on, not your personal details.</li>
 </ul>
