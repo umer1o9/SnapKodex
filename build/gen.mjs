@@ -218,6 +218,8 @@ const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns
 const agency = [
   { url: SITE + "/", section: "agency", lastmod: today, priority: 1.0 },
   { url: SITE + "/snap-projects.html", section: "agency", lastmod: today, priority: 0.8 },
+  { url: SITE + "/privacy/", section: "agency", lastmod: "2026-12-01", priority: 0.3 },
+  { url: SITE + "/terms/", section: "agency", lastmod: "2026-12-01", priority: 0.3 },
   ...registry.filter((r) => r.section === "agency"),
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap-agency.xml"), urlset(agency));
