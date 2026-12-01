@@ -33,7 +33,7 @@ const privacy = {
 <li><strong>Local storage:</strong> the key <code>sk-theme</code> remembers your light or dark theme choice, and the key <code>sk-consent</code> remembers your cookie choice and when you made it. We ask again after 12 months. These are not cookies and are not sent to us.</li>
 <li>We do not use advertising or social-media tracking pixels on the site.</li>
 </ul>
-<p>You can change your mind at any time with the &ldquo;Cookie settings&rdquo; link in the footer of every page. Rejecting turns analytics off again and removes the Google Analytics cookies on this site. You can also block or delete cookies in your browser settings. The site works without them.</p>
+<p>Full details are in our <a href="/cookies/">Cookie Policy</a>. You can change your mind at any time with the &ldquo;Cookie settings&rdquo; link in the footer of every page. Rejecting turns analytics off again and removes the Google Analytics cookies on this site. You can also block or delete cookies in your browser settings. The site works without them.</p>
 
 <h2>4. Who processes your data</h2>
 <ul>
@@ -113,7 +113,48 @@ const terms = {
 <p>Questions about these terms: ${MAIL}.</p>`
 };
 
-for (const p of [privacy, terms]) {
+
+const cookies = {
+  slug: "cookies", name: "Cookie Policy",
+  title: "Cookie Policy | Snap Kodex",
+  desc: "Which cookies and similar storage snapkodex.com uses, what they are for, how long they last, and how to change your choice.",
+  lead: "What cookies and similar storage this site uses, and how you stay in control.",
+  body: `
+<h2>1. What are cookies?</h2>
+<p>Cookies are small text files a website stores in your browser. Similar technologies, such as your browser&rsquo;s local storage and IndexedDB, work in comparable ways. They are used to make sites work, remember your preferences and measure how sites are used. This policy explains what snapkodex.com uses. See our <a href="/privacy/">Privacy Policy</a> for how we handle personal data more generally.</p>
+
+<h2>2. Categories we use</h2>
+<ul>
+<li><strong>Essential and functional:</strong> needed to run the site or to remember a choice you made. These do not need consent and are always on.</li>
+<li><strong>Analytics:</strong> help us understand how the site is used. These are <strong>off by default</strong> and only set if you click Accept in the cookie banner.</li>
+</ul>
+<p>We do not use advertising, remarketing or social-media tracking cookies.</p>
+
+<h2>3. What this site sets</h2>
+<table><thead><tr><th>Name</th><th>Type</th><th>Category</th><th>Provider</th><th>Purpose</th><th>Duration</th></tr></thead><tbody>
+<tr><td><code>_ga</code></td><td>Cookie</td><td>Analytics</td><td>Google Analytics (set on snapkodex.com)</td><td>Tells visitors apart and measures usage. Only set after you accept.</td><td>Up to 2 years</td></tr>
+<tr><td><code>_ga_&lt;ID&gt;</code> (for example <code>_ga_KY185RDQ32</code>)</td><td>Cookie</td><td>Analytics</td><td>Google Analytics</td><td>Keeps session state for Google Analytics 4. Only set after you accept.</td><td>Up to 2 years</td></tr>
+<tr><td><code>sk-consent</code></td><td>Local storage</td><td>Essential</td><td>Snap Kodex</td><td>Remembers whether you accepted or rejected analytics, and when.</td><td>12 months, then we ask again</td></tr>
+<tr><td><code>sk-theme</code></td><td>Local storage</td><td>Functional</td><td>Snap Kodex</td><td>Remembers your light or dark theme.</td><td>Until you clear your browser data</td></tr>
+<tr><td><code>firebaseLocalStorageDb</code>, <code>firebase-heartbeat-database</code></td><td>IndexedDB</td><td>Essential</td><td>Google Firebase</td><td>Created by the Firebase library that powers the contact form. Used for the service to work and for diagnostics; contains no advertising or tracking identifier of ours.</td><td>Until you clear your browser data</td></tr>
+</tbody></table>
+<p>Google Fonts is loaded from fonts.googleapis.com and fonts.gstatic.com. In our testing it does not set cookies, but your browser sends your IP address to Google to fetch the files. Blog articles are fetched by our servers from our content service, which does not set anything in your browser. Links to other sites (for example our product sites and partners) are covered by their own policies.</p>
+
+<h2>4. Changing your choice</h2>
+<p>The first time you visit, a banner asks you to accept or reject analytics cookies. Nothing analytics-related runs until you accept. To change your mind, click <strong>Cookie settings</strong> in the footer of any page and choose Accept or Reject. Rejecting turns analytics off and removes the Google Analytics cookies from this site. We ask again after 12 months.</p>
+<p><a href="#cookie-settings" data-cookie-settings>Open cookie settings</a></p>
+
+<h2>5. Managing cookies in your browser</h2>
+<p>You can also block or delete cookies and site data in your browser settings. Look for &ldquo;Cookies and site data&rdquo; or &ldquo;Privacy&rdquo; in Chrome, Edge, Firefox or Safari. Blocking all storage may stop the theme and cookie preferences from being remembered, and you may be asked again on each visit. Google also provides an opt-out add-on for Google Analytics.</p>
+
+<h2>6. Changes</h2>
+<p>We may update this policy if the cookies we use change. The date at the top shows the latest revision.</p>
+
+<h2>7. Contact</h2>
+<p>Questions about cookies: ${MAIL}.</p>`
+};
+
+for (const p of [privacy, terms, cookies]) {
   const url = `https://snapkodex.com/${p.slug}/`;
   let h = base;
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${p.title}</title>`);
@@ -131,7 +172,7 @@ for (const p of [privacy, terms]) {
     { "@type": "WebPage", name: p.name, url } ] });
   h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${ld}</script>`);
   const main = `<main id="main" class="pg"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">SnapKodex</a></li><li aria-current="page">${p.name}</li></ol></nav>
-<article class="article" style="padding:28px 0 56px"><span class="phero__eyebrow">Legal</span><h1>${p.name}</h1><p class="meta">Last updated: ${UPDATED}</p><p>${p.lead}</p>${p.body}</article>
+<article class="article" style="padding:28px 0 56px"><span class="phero__eyebrow">Legal</span><h1>${p.name}</h1><p class="meta">Last updated: ${UPDATED}</p><p>${p.lead}</p>${p.body.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, '</table></div>')}</article>
 </div></main>`;
   h = h.replace(/<main id="main"[\s\S]*?<\/main>/, () => main);
   h = h.replace('<script type="module" src="/js/contact-form.js"></script>', "");

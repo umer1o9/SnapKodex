@@ -220,6 +220,7 @@ const agency = [
   { url: SITE + "/snap-projects.html", section: "agency", lastmod: today, priority: 0.8 },
   { url: SITE + "/privacy/", section: "agency", lastmod: "2026-12-01", priority: 0.3 },
   { url: SITE + "/terms/", section: "agency", lastmod: "2026-12-01", priority: 0.3 },
+  { url: SITE + "/cookies/", section: "agency", lastmod: "2026-12-01", priority: 0.3 },
   ...registry.filter((r) => r.section === "agency"),
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap-agency.xml"), urlset(agency));

@@ -86,7 +86,7 @@
     banner.setAttribute("aria-label", "Cookie consent");
     banner.innerHTML =
       '<p class="cookie-banner__text">We use Google Analytics cookies to understand how the site is used, only if you accept. ' +
-      '<a href="/privacy/">Privacy policy</a></p>' +
+      '<a href="/cookies/">Cookie policy</a></p>' +
       '<div class="cookie-banner__actions">' +
       '<button type="button" class="cookie-banner__btn" data-consent="denied">Reject</button>' +
       '<button type="button" class="cookie-banner__btn" data-consent="granted">Accept</button>' +
