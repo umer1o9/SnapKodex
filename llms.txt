@@ -26,6 +26,17 @@ When citing or linking this site, use https://snapkodex.com/ as the canonical or
 - [Contact](https://snapkodex.com/contact/): Project intake form and email hello@snapkodex.com.
 - [Snap Projects](https://snapkodex.com/snap-projects.html): Product landing for AI-assisted project management.
 
+## Free tools
+
+Free companion tools of Taaweel for Quran and hadith study; searching, counting and looking up with them runs no AI. Hub: https://snapkodex.com/tools/
+
+- [Explore](https://snapkodex.com/tools/explore/): Concordance search across the Quran, hadith, tafsir and Arabic lexicons by word, form, root or reference. Free, no sign-in. Open: https://taaweel.snapkodex.com/search <!-- TODO: live after Mufahras release -->
+- [Mizan](https://snapkodex.com/tools/mizan/): Word, letter and abjad counts, word comparison and 24 analytical lenses for the Quran, with counting rules, base rates and p-values. Free, no sign-in. Open: https://taaweel.snapkodex.com/numerical_analysis/
+- [Ontology explorer](https://snapkodex.com/tools/ontology-explorer/): Search and browse Quranic concepts and entities as a tree or 2D/3D graph linked to verses. Free account. Open: https://taaweel.snapkodex.com/ontology
+- [Numerics](https://snapkodex.com/tools/numerics/): Count an Arabic word's occurrences, forms, surah distribution and co-occurrence across the Quran. Free account. Open: https://taaweel.snapkodex.com/dashboard/numerics
+- [Evidence cards](https://snapkodex.com/tools/evidence-cards/): Open the text behind a Quran, hadith or tafsir reference from Taaweel's library. Free, no sign-in. Open: https://taaweel.snapkodex.com/evidence?ref=2:255
+- [Verse pages](https://snapkodex.com/tools/verse-pages/): One page per Quran verse with the published research reports, claims and discussions citing it. Free, no sign-in. Open: https://taaweel.snapkodex.com/verse/2/255
+
 ## Products (hosted elsewhere)
 
 - [SnapRytr](https://snaprytr.com): AI chat for expert marketers—briefs, campaign tuning, content flows.

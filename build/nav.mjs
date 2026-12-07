@@ -91,6 +91,7 @@ export function globalMenu() {
     ],
     side: { tone: "amber", icon: "rocket", title: "Products we build and run", text: "Alongside client work we run a product studio. Each product is a working application with its own page.", cta: ["/products/", "See the portfolio"] },
   });
+  items.push({ key: "tools", label: "Free tools", href: "/tools/", kind: "link", tone: "green" });
   if (LIVE.insights) {
     const rows = articles.map((a) => {
       const [t, i, tone] = INSIGHT[a.slug] || [a.title, a.icon, "cyan"];
@@ -179,7 +180,7 @@ function headerHtml({ brand, items, cta, current, label = "Primary" }) {
 ${drawerHtml(items, cta, current)}`;
 }
 
-const CURRENT_MAP = { services: "services", products: "products", insights: "insights", "contact us": "company", company: "company" };
+const CURRENT_MAP = { services: "services", products: "products", insights: "insights", "contact us": "company", company: "company", "free tools": "tools" };
 
 // Header + mobile drawer block (without skip link / ambient), used by generated and hand-written pages.
 export function navBlock(current = "") {
@@ -215,7 +216,7 @@ const footCol = (title, tone, links) => `<div class="footer__col t-${tone}"><h4>
 
 export function richFooter() {
   const svc = wheels.map((w) => [`${w.base}/`, w.hub.nav]);
-  const prod = [["/products/", "All products"], [`${BASE.taaweel}/`, "Taaweel"], [`${BASE.home}/`, "Homeschooling"], ["/snap-projects.html", "Snap Projects"], ["https://snaprytr.com", "SnapRytr"]];
+  const prod = [["/products/", "All products"], ["/tools/", "Free tools"], [`${BASE.taaweel}/`, "Taaweel"], [`${BASE.home}/`, "Homeschooling"], ["/snap-projects.html", "Snap Projects"], ["https://snaprytr.com", "SnapRytr"]];
   const ins = [["/insights/", "All insights"], ...articles.slice(0, 3).map((a) => [`/insights/${a.slug}/`, INSIGHT[a.slug]?.[0] || a.title])];
   const co = [["/blog.html", "Blog", " data-blog-link"], ["/#techstack", "Tech stack"], ["/#partners", "Strategic partners"], ["/#faq", "FAQ"], [U.contact(), "Contact us"], ["mailto:hello@snapkodex.com", "hello@snapkodex.com"]];
   return `<footer class="footer footer--rich"><div class="footer__cols">

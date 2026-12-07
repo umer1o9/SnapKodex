@@ -8,6 +8,7 @@ import * as L from "./lib.mjs";
 import { taaweel } from "./content-taaweel.mjs";
 import { home } from "./content-home.mjs";
 import { patchSite } from "./patch-site.mjs";
+import { tools, UPDATED as TOOLS_UPDATED } from "./content-tools.mjs";
 
 const { SITE, esc } = L;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -23,7 +24,7 @@ export function write(urlPath, html, section, priority = 0.7) {
   const file = path.join(ROOT, urlPath.replace(/^\//, ""), "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html, "utf8");
-  registry.push({ url: SITE + urlPath, section, lastmod: today, priority });
+  registry.push({ url: SITE + urlPath, section, lastmod: section === "tools" ? TOOLS_UPDATED[0] : today, priority });
 }
 
 const CARD = {
@@ -47,6 +48,7 @@ function productChrome(p) {
     [`${p.base}/#how`, "How it works"],
     [`${p.base}/#audience`, "Who it's for"],
     [`${p.base}/#faq`, "FAQ"],
+    ...(p.key === "taaweel" ? [["/tools/", "Free tools"]] : []),
   ];
   const ctaTarget = p.app || p.mail;
   const ctaLabel = p.app ? "Open the app" : "Request early access";
@@ -60,7 +62,7 @@ function productChrome(p) {
       blurb: p.hub.meta.desc.split(". ")[0] + ".",
       groups: [
         { title: "Capabilities", links: p.spokes.map((s) => [s.url, s.nav]) },
-        { title: p.name, links: [[`${p.base}/`, "Overview"], [`${p.base}/#how`, "How it works"], [`${p.base}/#faq`, "FAQ"], [ctaTarget, ctaLabel]] },
+        { title: p.name, links: [[`${p.base}/`, "Overview"], [`${p.base}/#how`, "How it works"], [`${p.base}/#faq`, "FAQ"], ...(p.key === "taaweel" ? [["/tools/", "Free tools"]] : []), [ctaTarget, ctaLabel]] },
       ],
     },
   });
@@ -80,6 +82,8 @@ function appSchema(p, url) {
   if (p.app) o.installUrl = p.app;
   return o;
 }
+
+const freeToolsBand = () => `<section class="band" id="free-tools"><div class="wrap">${L.secHead("Free tools", "Search, count and look up without AI", "Taaweel's companion tools are free to use. Most need no sign-in.")}<div class="cards">${tools.map((t) => L.cardLink({ href: `/tools/${t.slug}/`, icon: t.icon, tag: t.badge, title: t.name, text: t.benefit, more: "How to use it" })).join("")}</div><p style="margin-top:28px"><a class="btn btn--ghost" href="/tools/">All free tools</a></p></div></section>`;
 
 function renderProductHub(p) {
   const { header, footer, ctaTarget, ctaLabel } = productChrome(p);
@@ -102,6 +106,7 @@ ${p.galleryShots?.[0]?.stage ? L.stageGallery({ url: p.app, shots: p.galleryShot
 <section class="band"><div class="wrap split"><div>${L.secHead("The problem", h.problemTitle)}<div class="prose">${h.problem.map((t) => `<p>${t}</p>`).join("")}</div></div><div>${L.checklist(h.problemPoints)}</div></div></section>
 <section class="band band--tint" id="capabilities"><div class="wrap">${L.secHead("Capabilities", h.capTitle, h.capLead)}
 <div class="cards">${p.spokes.map((s) => L.cardLink({ href: s.url, icon: s.icon, tag: s.eyebrow, title: s.h1.replace(/<\/?em>/g, ""), text: CARD[s.slug] || s.lead.split(". ")[0] + ".", more: "Read more" })).join("")}</div></div></section>
+${p.key === "taaweel" ? freeToolsBand() : ""}
 <section class="band" id="how"><div class="wrap">${L.secHead("How it works", h.stepsTitle)}${L.stepsHtml(h.steps)}</div></section>
 <section class="band band--tint" id="audience"><div class="wrap">${L.secHead("Who it's for", "Built for people who do this work")}<div class="cards">${h.audience.map(([ic, t, d]) => L.cardPlain({ icon: ic, title: t, text: d })).join("")}</div></div></section>
 <section class="band"><div class="wrap split"><div>${L.secHead("Principles", h.principlesTitle)}</div><div>${L.checklist(h.principles)}</div></div></section>
@@ -131,6 +136,7 @@ ${L.hero({
     art: L.heroArt(s.icon, s.sats, s.nav),
   })}
 </div>
+${s.freeTool ? `<section class="band"><div class="wrap">${L.callout("rocket", s.freeTool[1], `${s.freeTool[2]} <a href="${s.freeTool[0]}">${s.freeTool[3]}</a>`)}</div></section>` : ""}
 <section class="band"><div class="wrap split"><div>${L.secHead("Overview", "What it does")}<div class="prose">${s.overview.map((t) => `<p>${t}</p>`).join("")}</div></div><div>${L.callout(s.callout.icon, s.callout.title, s.callout.text)}<div style="height:22px"></div>${L.checklist(s.check)}</div></div></section>
 ${s.shot?.stage ? L.stageBand(s.shot, STAGES[s.shot.stage], p.app) : s.shot ? L.appShot(s.shot, p.appAssets.folder, p.appAssets.domain) : ""}
 <section class="band band--tint"><div class="wrap">${L.secHead("How it works", "Step by step")}${L.stepsHtml(s.steps)}</div></section>
@@ -204,7 +210,7 @@ renderProductsIndex();
 
 // ---------------- optional modules (services, insights, contact) ----------------
 const ctx = { write, L, registry, ROOT, extras: {} };
-for (const mod of ["./pages-agency.mjs", "./pages-insights.mjs"]) {
+for (const mod of ["./pages-agency.mjs", "./pages-insights.mjs", "./pages-tools.mjs"]) {
   const f = path.join(path.dirname(fileURLToPath(import.meta.url)), mod.replace("./", ""));
   if (fs.existsSync(f)) {
     const m = await import(mod);
@@ -226,9 +232,10 @@ const agency = [
 fs.writeFileSync(path.join(ROOT, "sitemap-agency.xml"), urlset(agency));
 fs.writeFileSync(path.join(ROOT, "sitemap-taaweel.xml"), urlset(registry.filter((r) => r.section === "taaweel")));
 fs.writeFileSync(path.join(ROOT, "sitemap-homeschooling.xml"), urlset(registry.filter((r) => r.section === "homeschooling")));
+fs.writeFileSync(path.join(ROOT, "sitemap-tools.xml"), urlset(registry.filter((r) => r.section === "tools")));
 fs.writeFileSync(
   path.join(ROOT, "sitemap_index.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["sitemap-agency.xml", "sitemap-taaweel.xml", "sitemap-homeschooling.xml", "sitemap.xml"].map((f) => `  <sitemap><loc>${SITE}/${f}</loc><lastmod>${today}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["sitemap-agency.xml", "sitemap-taaweel.xml", "sitemap-homeschooling.xml", "sitemap-tools.xml", "sitemap.xml"].map((f) => `  <sitemap><loc>${SITE}/${f}</loc><lastmod>${today}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`,
 );
 // Master list for the live /sitemap.xml (Cloud Function appends blog articles) and the repo copy of it.
 const blogHub = { url: SITE + "/blog", section: "agency", lastmod: today, priority: 0.7 };

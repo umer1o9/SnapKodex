@@ -93,3 +93,10 @@ All milestones done and deployed (last commit e09b05b). 47 generated pages + hom
 - Checked with Playwright at 1400px (dark and light) and 375px: no horizontal overflow, connectors land on their targets.
 - Enlarge: every annotated stage, the hero, and the Homeschooling/Snap Projects screenshot cards open the full-resolution PNG in a dialog (`js/lightbox.js`, loaded site-wide; 1.6KB). Fit-to-screen first; tap/click/Enter toggles 100% so it can be panned or pinch-zoomed on phones; Escape or ✕ closes and returns focus. Tested with Playwright at 1400px and 375px with touch.
 - Enlarged view now shows the whole annotated stage (device frame, labels, connectors, crops, badges), not the bare PNG: `js/lightbox.js` clones the stage into the dialog. Desktop opens fitted (⤢ for 1500px, centred); phones open at 820px from the left edge so labels are readable and pan sideways, with ⤢ for a proportional overview. Plain screenshot cards still open their full-size image.
+
+## Free tools section (2026-12-07)
+- New `/tools/` hub and six tool pages (Explore, Mizan, Ontology explorer, Numerics, Evidence cards, Verse pages). Copy in `build/content-tools.mjs`, renderer `build/pages-tools.mjs`, built by `node build/gen.mjs` (run `node build/gen-legal.mjs` after it).
+- "Free tools" added to the global header, drawer and footer, and to the Taaweel product header, footer and hub; the Mizan and Ontology product pages link to their tool pages.
+- New `sitemap-tools.xml` (in `sitemap_index.xml`), "Free tools" section in `llms.txt`.
+- Claims checked against the Taaweel source and live URLs. Explore links carry `TODO: live after Mufahras release`.
+- `/evidence` with no `?ref=` returns 404, so its Open tool link uses `?ref=2:255`. Ibn Hibban cards return 404 live and are not claimed.

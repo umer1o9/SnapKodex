@@ -393,3 +393,16 @@ figure.stagecard { max-width: 1120px; margin-inline: auto; }
   .lightbox.is-actual .lightbox__stage { width: 820px; }
   .lightbox.is-actual .lightbox__stage.stage--hero { width: 600px; }
 }
+
+/* ---------- free tools ---------- */
+.updated { margin-top: 18px; font-size: 0.85rem; color: var(--brand-muted); }
+ol.steps { list-style: none; margin: 0; padding: 0; }
+ol.steps .step h3 { margin: 22px 0 8px; }
+.toolcard h3 a { color: inherit; text-decoration: none; }
+.toolcard h3 a:hover { color: var(--accent); }
+.toolcard__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+.toolcard__links .card__more { margin-top: 0; text-decoration: none; }
+.toolcard__open { font-weight: 600; font-size: 0.9rem; color: var(--brand-text); padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), 0.5); text-decoration: none; }
+.toolcard__open:hover { background: rgba(var(--accent-rgb), 0.14); }
+.faq summary h3 { font: inherit; margin: 0; }
+.sec-head p a, .checklist a, .callout p a { color: var(--accent); }

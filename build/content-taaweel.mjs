@@ -246,6 +246,7 @@ export const taaweel = {
     },
     {
       slug: "ontology-explorer",
+      freeTool: ["/tools/ontology-explorer/", "Use it free", "Browse concepts and their verses yourself with a free Taaweel account.", "How to use the Ontology explorer"],
       shot: { stage: "ontology-graph", title: "The concept graph", alt: "Screenshot of the Taaweel ontology graph explorer", cap: "Concepts and entities the Quran words point to, laid out in 2D or 3D, every link one click from its provenance." },
       nav: "Ontology explorer",
       icon: "graph",
@@ -285,6 +286,7 @@ export const taaweel = {
     },
     {
       slug: "mizan-numerical-analysis",
+      freeTool: ["/tools/mizan/", "Use it free", "Count any verse, surah or word yourself, with no sign-in.", "How to use Mizan online"],
       shot: { stage: "mizan", title: "Mizan", alt: "Screenshot of Mizan showing word, letter and abjad counts", cap: "Numbers for any verse, surah or word - word counts, letter counts, abjad totals - each shown with the counting rule that produced it." },
       nav: "Mizan numerical analysis",
       icon: "scale",
