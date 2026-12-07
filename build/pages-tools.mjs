@@ -18,7 +18,7 @@ export function render({ write, L }) {
   const bySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
   const updated = `<p class="updated">Last updated <time datetime="${iso}">${shown}</time></p>`;
   const openLink = (t, cls, label = "Open tool") =>
-    `${t.note ? `<!-- ${t.note} -->` : ""}<a class="${cls}" href="${t.open}" target="_blank" rel="noopener">${label}<span class="sr-only">: ${esc(t.name)}</span><span aria-hidden="true">&nbsp;↗</span></a>`;
+    `<a class="${cls}" href="${t.open}" target="_blank" rel="noopener">${label}<span class="sr-only">: ${esc(t.name)}</span><span aria-hidden="true">&nbsp;↗</span></a>`;
   const toolCard = (t) =>
     `<article class="card toolcard">${L.pict(t.icon)}<span class="card__tag">${t.badge}</span><h3><a href="${pageUrl(t)}">${esc(t.name)}</a></h3><p>${esc(t.benefit)}</p><div class="toolcard__links"><a class="card__more" href="${pageUrl(t)}">About ${esc(t.name)}</a>${openLink(t, "toolcard__open")}</div></article>`;
   const faq = (faqs) => `<div class="faq">${faqs.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join("")}</div>`;

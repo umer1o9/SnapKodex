@@ -16,7 +16,6 @@ export const tools = [
     sats: ["book", "layers", "filter", "doc"],
     badge: OPEN,
     open: `${APP}/search`,
-    note: "TODO: live after Mufahras release",
     benefit: "Search a word, all its forms or its whole root across the Quran, hadith, tafsir and Arabic lexicons.",
     title: "Quran, Hadith and Tafsir Concordance Search, Free | Explore",
     desc: "Search one Arabic word, every form of it or its whole root across the Quran, hadith, tafsir and lexicons, in Arabic or English. Free, no sign-in.",
