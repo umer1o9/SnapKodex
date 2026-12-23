@@ -16,6 +16,7 @@ export const BASE = {
 export const APP = {
   taaweel: "https://taaweel.snapkodex.com",
   home: "https://homeschooling.snapkodex.com/",
+  videogen: "https://videogen.snapkodex.com/",
 };
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

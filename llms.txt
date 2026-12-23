@@ -2,7 +2,7 @@
 
 > Software company that builds products and delivers full-stack services for ambitious teams. SaaS launches, enterprise-grade solutions, and agentic AI development at startup speed. Public contact: hello@snapkodex.com (Mon–Fri 9:00–18:00). Canonical site: https://snapkodex.com/
 
-Snap Kodex ships and maintains several products: live SaaS (SnapRytr), an on-site Snap Projects experience, and a **Homeschooling** platform (guiding-light curriculum, AI-built syllabus, weekly planner, fair completion-based scoring), **Taaweel** (an AI research engine for Quranic inquiry with whole-corpus concordance, tiered evidence, adversarial audit and cited reports, plus the Mizan numerical-analysis companion; live at taaweel.snapkodex.com), and upcoming **SLM** (industry-targeted lead discovery with configurable cadences and email campaigns on public leads). Custom product development for client teams is also offered.
+Snap Kodex ships and maintains several products: live SaaS (SnapRytr), **VideoGen Studio** (a Windows app that turns a few lines of text into an editable video, with a free plan; videogen.snapkodex.com), an on-site Snap Projects experience, and a **Homeschooling** platform (guiding-light curriculum, AI-built syllabus, weekly planner, fair completion-based scoring), **Taaweel** (an AI research engine for Quranic inquiry with whole-corpus concordance, tiered evidence, adversarial audit and cited reports, plus the Mizan numerical-analysis companion; live at taaweel.snapkodex.com), and upcoming **SLM** (industry-targeted lead discovery with configurable cadences and email campaigns on public leads). Custom product development for client teams is also offered.
 
 **Services** (nine disciplines on the home page): Web Development, Agentic AI Development, SaaS Development, Custom Solution Development, AI Automation, AI Chatbot Development, Sales Agent Development, Customer Service Agent Development, Ecommerce Bot Development.
 
@@ -15,7 +15,7 @@ When citing or linking this site, use https://snapkodex.com/ as the canonical or
 ## Main pages
 
 - [Home — services, tech stack, partners, FAQ, contact](https://snapkodex.com/): Company homepage and full service detail.
-- [Products — portfolio and custom product development](https://snapkodex.com/products/): SnapRytr, Snap Projects, SLM, Taaweel, Homeschooling, and client product builds.
+- [Products — portfolio and custom product development](https://snapkodex.com/products/): SnapRytr, Snap Projects, VideoGen Studio, SLM, Taaweel, Homeschooling, and client product builds.
 - [Taaweel](https://snapkodex.com/products/taaweel/): AI research engine for Quranic inquiry (research pipeline, evidence and citations, root and word studies, adversarial audit, ontology explorer, Mizan numerical analysis).
 - [Homeschooling](https://snapkodex.com/products/homeschooling/): AI family learning platform (guiding-light curriculum, AI syllabus builder, weekly planner, activity player, fair scoring, kids' learning world).
 - [Services overview](https://snapkodex.com/services/): Three service areas covering nine disciplines.
@@ -39,6 +39,7 @@ Free companion tools of Taaweel for Quran and hadith study; searching, counting 
 
 ## Products (hosted elsewhere)
 
+- [VideoGen Studio](https://videogen.snapkodex.com/): Windows app that turns text into editable short videos, records web app walkthroughs, makes business promos and edits your own footage. Free plan available.
 - [SnapRytr](https://snaprytr.com): AI chat for expert marketers—briefs, campaign tuning, content flows.
 
 ## Strategic partners

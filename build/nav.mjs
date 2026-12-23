@@ -2,7 +2,7 @@
 // One source of truth: lib.mjs re-exports these, patch-site.mjs injects the same markup into the hand-written pages,
 // and gen.mjs writes functions/site-chrome.json so the Cloud Function blog articles use it too.
 // Product pages use the same component with a silo-scoped menu (no cross-product links).
-import { icon, esc, U, LIVE, BASE, SVG_DEFS } from "./lib.mjs";
+import { icon, esc, U, LIVE, BASE, APP, SVG_DEFS } from "./lib.mjs";
 import { wheels } from "./content-agency.mjs";
 import { articles } from "./content-insights.mjs";
 
@@ -86,6 +86,7 @@ export function globalMenu() {
       [{ head: { href: `${BASE.home}/`, title: "Homeschooling", icon: "sun", desc: "Curriculum and planner for families" }, tone: "amber", links: HOME.map(([s, t, d, i]) => lk(`${BASE.home}/${s}/`, t, d, i, "amber")) }],
       [
         { head: { href: "/snap-projects.html", title: "Snap Projects", icon: "tasks", desc: "AI workspace for managers" }, tone: "mint", links: [lk("/snap-projects.html#whats-new", "What's inside", "Meetings, goals, checks and skills", "sparkle", "mint"), lk("/snap-projects.html#pricing", "Pricing", "Plans and availability", "coin", "mint")] },
+        { head: { href: APP.videogen, title: "VideoGen Studio", icon: "video", desc: "Text to video, on your Windows PC" }, tone: "sky", links: [lk(APP.videogen, "Get VideoGen Studio", "Social videos and app demos", "globe", "sky")] },
         { head: { href: "https://snaprytr.com", title: "SnapRytr", icon: "pencil", desc: "AI chat for expert marketers" }, tone: "coral", links: [lk("https://snaprytr.com", "Visit snaprytr.com", "Briefs, campaigns and content flows", "globe", "coral")] },
       ],
     ],
@@ -216,7 +217,7 @@ const footCol = (title, tone, links) => `<div class="footer__col t-${tone}"><h4>
 
 export function richFooter() {
   const svc = wheels.map((w) => [`${w.base}/`, w.hub.nav]);
-  const prod = [["/products/", "All products"], ["/tools/", "Free tools"], [`${BASE.taaweel}/`, "Taaweel"], [`${BASE.home}/`, "Homeschooling"], ["/snap-projects.html", "Snap Projects"], ["https://snaprytr.com", "SnapRytr"]];
+  const prod = [["/products/", "All products"], ["/tools/", "Free tools"], [`${BASE.taaweel}/`, "Taaweel"], [`${BASE.home}/`, "Homeschooling"], ["/snap-projects.html", "Snap Projects"], [APP.videogen, "VideoGen Studio"], ["https://snaprytr.com", "SnapRytr"]];
   const ins = [["/insights/", "All insights"], ...articles.slice(0, 3).map((a) => [`/insights/${a.slug}/`, INSIGHT[a.slug]?.[0] || a.title])];
   const co = [["/blog.html", "Blog", " data-blog-link"], ["/#techstack", "Tech stack"], ["/#partners", "Strategic partners"], ["/#faq", "FAQ"], [U.contact(), "Contact us"], ["mailto:hello@snapkodex.com", "hello@snapkodex.com"]];
   return `<footer class="footer footer--rich"><div class="footer__cols">

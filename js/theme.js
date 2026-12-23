@@ -66,6 +66,10 @@
       dark: "/assets/services/ecommerce.png",
       light: "/assets/services/ecommerce light.png",
     },
+    "product-videogen": {
+      dark: "/assets/product-videogen.svg",
+      light: "/assets/product-videogen-light.svg",
+    },
     "product-snaprytr": {
       dark: "/assets/product-snaprytr.svg",
       light: "/assets/product-snaprytr-light.svg",

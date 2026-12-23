@@ -100,3 +100,7 @@ All milestones done and deployed (last commit e09b05b). 47 generated pages + hom
 - New `sitemap-tools.xml` (in `sitemap_index.xml`), "Free tools" section in `llms.txt`.
 - Claims checked against the Taaweel source and live URLs. Explore is live at taaweel.snapkodex.com/search.
 - `/evidence` with no `?ref=` returns 404, so its Open tool link uses `?ref=2:255`. Ibn Hibban cards return 404 live and are not claimed.
+
+## VideoGen Studio added to the site (2026-12-23)
+- New product, linking out to https://videogen.snapkodex.com (`APP.videogen`): Products menu and drawer, footer, homepage cards, /products/ card (now six products, new `assets/product-videogen*.svg`), homepage FAQ and llms.txt. No page of its own on snapkodex.com.
+- Homepage product grid is now 3 + 2. FAQ no longer calls Taaweel upcoming.

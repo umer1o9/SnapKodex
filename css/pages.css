@@ -285,7 +285,7 @@ a.card:hover .pict { transform: rotate(-4deg) scale(1.06); }
 [data-theme="light"] .cards .pict .ico, [data-theme="light"] .steps .pict .ico { stroke: color-mix(in srgb, var(--accent) 62%, #000); }
 [data-theme="light"] .cards .pict .ico .dot, [data-theme="light"] .steps .pict .ico .dot { fill: color-mix(in srgb, var(--accent) 62%, #000); }
 .sec-eyebrow::before { height: 3px; border-radius: 3px; background: linear-gradient(90deg, #ff9966, #ffc857, #46d69a, #35d4ea); }
-.hp-products .cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.hp-products .cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 
 /* ---------- device stages: real screenshots in SVG frames with annotations ---------- */
 .tone-green { --tone: #2f6b12; --tone-rgb: 124, 190, 55; }

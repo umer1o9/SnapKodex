@@ -170,6 +170,7 @@ function renderProductsIndex() {
     { href: taaweel.hub.url, key: "taaweel", ic: "book", tag: "Live", t: "Taaweel", d: "An AI research engine for Quranic inquiry: whole-corpus concordance, tiered evidence, adversarial audit and cited reports. With Mizan for transparent numerical analysis.", more: "Explore Taaweel", art: "product-taaweel", cls: "card--taaweel", ar: "تأويل", app: "taaweel.snapkodex.com" },
     { href: home.hub.url, key: "home", ic: "sun", tag: "Live", t: "Homeschooling", d: "A family learning OS: guiding-light curriculum, AI-built syllabus, drag-and-drop planner, parent and child players, and fair completion-based scoring.", more: "Explore Homeschooling", art: "product-homeschooling" },
     { href: "/snap-projects.html", key: "sp", ic: "tasks", tag: "Desktop app", t: "Snap Projects", d: "An AI workspace for managers: chat with your files, Jira and Confluence, meeting answers, a commitment ledger that catches what people promised, goals, checks and skills.", more: "Explore Snap Projects", art: "product-snap-projects" },
+    { href: L.APP.videogen, key: "vg", ic: "video", tag: "Windows app", t: "VideoGen Studio", d: "Type a few lines and get an editable video for TikTok, Shorts, Reels or YouTube. It can also record a walkthrough of your web app or cut your own footage. There is a free plan.", more: "Visit VideoGen Studio", art: "product-videogen", app: "videogen.snapkodex.com" },
     { href: "https://snaprytr.com", key: "sr", ic: "pencil", tag: "Live SaaS", t: "SnapRytr", d: "AI chat for expert marketers: briefs, campaign tuning and content flows.", more: "Visit SnapRytr", art: "product-snaprytr" },
     { href: null, key: "slm", ic: "mail", tag: "Coming soon", t: "SLM", d: "Industry-targeted lead discovery with configurable cadences and email campaigns on public leads.", more: "", art: "product-slm" },
   ];
@@ -186,10 +187,10 @@ ${L.hero({
     h1: "Proprietary software engineered by <em>Snap Kodex</em>",
     lead: "Alongside client delivery, we build and ship our own vertical AI products. Each one is a working application, not a demo, and each is built with the same agentic AI and cloud-native practices we bring to client projects.",
     actions: [["#portfolio", "See the portfolio"], [L.U.contact(), "Build a product with us", "ghost"]],
-    art: L.heroArt("layers", ["book", "sun", "tasks", "pencil", "mail"], "Snap Kodex product portfolio"),
+    art: L.heroArt("layers", ["book", "sun", "tasks", "video", "pencil", "mail"], "Snap Kodex product portfolio"),
   })}
 </div>
-<section class="band" id="portfolio"><div class="wrap">${L.secHead("Portfolio", "Five products, one engineering standard", "Taaweel and Homeschooling have dedicated pages with a full tour of what they do.")}<div class="cards">${prods.map(card).join("")}</div></div></section>
+<section class="band" id="portfolio"><div class="wrap">${L.secHead("Portfolio", "Six products, one engineering standard", "Taaweel and Homeschooling have dedicated pages with a full tour of what they do.")}<div class="cards">${prods.map(card).join("")}</div></div></section>
 <section class="band band--tint"><div class="wrap">${L.secHead("How we build", "What the products share")}<div class="cards">${[
     ["robot", "Agentic AI where it earns its place", "Agents that plan, call tools and check their work, with humans approving what matters."],
     ["lock", "Isolation and auditability", "Tenant isolation, read-only corpora, logged changes and previews before destructive actions."],
@@ -200,7 +201,7 @@ ${L.hero({
 </main>${L.globalFooter()}`;
   const headHtml = L.head({
     title: "AI Products & Platforms | Snap Kodex Product Studio",
-    description: "Explore proprietary AI software built by Snap Kodex: Taaweel (Quranic research engine), the Homeschooling platform, Snap Projects and SnapRytr.",
+    description: "Explore proprietary AI software built by Snap Kodex: Taaweel (Quranic research engine), Homeschooling, Snap Projects, VideoGen Studio and SnapRytr.",
     path: "/products/",
     schema: [L.breadcrumbSchema(bc), { "@type": "CollectionPage", name: "Snap Kodex products", url: SITE + "/products/" }],
   });
